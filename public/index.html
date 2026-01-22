@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Proxy Logs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="app-title">AI Proxy Dashboard</div>
+            </div>
+            <div class="filters-section" id="filters-container">
+                <!-- Filters injected here -->
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div id="active-filter-label" style="font-weight: 600;">All Requests</div>
+                <button class="refresh-btn" onclick="fetchLogs()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6"></path>
+                        <path d="M1 20v-6h6"></path>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+
+            <div class="logs-scroll-area">
+                <div id="logs-container" class="logs-grid">
+                    <!-- Logs injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="log-modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <!-- Tabs -->
+                <div class="view-tabs" id="modal-tabs">
+                    <button class="tab-btn active" onclick="switchTab('pretty')">Pretty View</button>
+                    <button class="tab-btn" onclick="switchTab('json')">Raw JSON</button>
+                </div>
+                <button style="background:none; border:none; color:inherit; font-size:1.5rem; cursor:pointer;"
+                    onclick="closeModal(event)">&times;</button>
+            </div>
+
+            <div class="modal-body" id="modal-body-pretty">
+                <!-- Pretty AI Content -->
+            </div>
+
+            <div class="modal-body hidden" id="modal-body-json">
+                <!-- Raw JSON Content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
